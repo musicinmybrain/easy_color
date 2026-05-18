@@ -1,6 +1,6 @@
 use crate::common::{calc_rgb_with_alpha, rgb_to_hsv};
 use crate::{ColorError, Hex, CMYK, HSL, HSLA, RGB, RGBA};
-use rand::Rng;
+use rand::RngExt;
 use std::fmt::{Display, Formatter};
 
 /// HSV can be parsed from a string in the format "hsl(h, s%, v%)" or from a tuple (h,s,v).
@@ -150,10 +150,10 @@ impl HSV {
     }
 
     pub fn random() -> Self {
-        let mut rng = rand::thread_rng();
-        let h = rng.gen_range(0..=360) as u32;
-        let s = rng.gen_range(0..=100) as u32;
-        let v = rng.gen_range(0..=100) as u32;
+        let mut rng = rand::rng();
+        let h = rng.random_range(0..=360) as u32;
+        let s = rng.random_range(0..=100) as u32;
+        let v = rng.random_range(0..=100) as u32;
         Self { h, s, v }
     }
 }
