@@ -37,7 +37,7 @@
 //! rgba.mix(hsl, Some(0.35)).to_string(); // rgba(165,165,165,1.00)
 //! hsl.mix(rgba, None).to_string(); // hsl(0,0%,50%)
 //!
-//! // creat random color
+//! // create random color
 //! let rgb = RGB::random();
 //! let rgba = RGBA::random();
 //! let hsl = HSL::random();
